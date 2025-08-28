@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgrInnovate – Smart Farming Web App</title>
+  <meta name="description" content="AgrInnovate: one-stop platform for soil tests, disease ID, expert advice, and real-time market trends." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#0b1226;        /* slightly darker */
+      --text:#e2e8f0;         /* slate-200 */
+      --muted:#94a3b8;        /* slate-400 */
+      --brand:#22c55e;        /* green-500 */
+      --brand-2:#16a34a;      /* green-600 */
+      --accent:#38bdf8;       /* sky-400 */
+      --danger:#ef4444;
+      --card:#111827;         /* gray-900 */
+      --ring: rgba(34,197,94,.5);
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+      --radius:16px;
+    }
+    [data-theme="light"]{
+      --bg:#f8fafc;
+      --panel:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --brand:#16a34a;
+      --brand-2:#15803d;
+      --accent:#0284c7;
+      --card:#ffffff;
+      --ring: rgba(22,163,74,.35);
+      --shadow: 0 10px 25px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      background: radial-gradient(60rem 60rem at 10% -10%, rgba(56,189,248,.15), transparent 50%),
+                  radial-gradient(50rem 50rem at 120% 10%, rgba(34,197,94,.12), transparent 45%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1200px;margin:0 auto;padding:1.25rem}
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:saturate(1.2) blur(10px);
+      background:linear-gradient(180deg, rgba(15,23,42,.75), rgba(15,23,42,.35));
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    }
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:800;letter-spacing:.2px}
+    .brand-badge{
+      width:36px;height:36px;border-radius:10px;
+      background:conic-gradient(from 180deg at 50% 50%, var(--brand), var(--accent), var(--brand));
+      box-shadow:0 6px 16px rgba(2,6,23,.3), inset 0 0 0 3px rgba(255,255,255,.08);
+    }
+    .nav a.btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:var(--brand);color:white;font-weight:700;
+      padding:.7rem 1rem;border-radius:12px;border:none;outline:none;
+      box-shadow:0 8px 24px rgba(34,197,94,.35);
+    }
+    .nav a.btn:hover{background:var(--brand-2)}
+    .toggle{
+      border:1px solid rgba(148,163,184,.25);background:transparent;color:var(--text);
+      padding:.55rem .8rem;border-radius:12px;cursor:pointer
+    }
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0}
+    .hero .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(148,163,184,.18);
+      border-radius:var(--radius); padding:2rem; box-shadow:var(--shadow);
+    }
+    .kicker{font-weight:700;color:var(--brand);letter-spacing:.15em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size: clamp(2rem, 4vw, 3.2rem); line-height:1.1; margin:.35rem 0 1rem}
+    .lead{font-size:1.05rem;color:var(--muted)}
+    .cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.25rem}
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.85rem 1.1rem;border-radius:12px;border:1px solid transparent;
+      font-weight:700;cursor:pointer;
+    }
+    .btn.primary{background:var(--brand);color:white;box-shadow:0 10px 24px rgba(34,197,94,.35)}
+    .btn.primary:hover{background:var(--brand-2)}
+    .btn.ghost{background:transparent;border-color:rgba(148,163,184,.25);color:var(--text)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .stat{
+      background:var(--card);border:1px solid rgba(148,163,184,.15);
+      padding:1rem;border-radius:12px;text-align:center
+    }
+    .stat .num{font-weight:800;font-size:1.4rem}
+    /* Section headers */
+    section{padding:3.5rem 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+    .section-title h2{margin:0;font-size: clamp(1.4rem, 3vw, 2rem)}
+    .subtitle{color:var(--muted);font-size:.98rem}
+    /* Feature grid */
+    .grid{display:grid;gap:1rem}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{
+      background:var(--card);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:16px;padding:1.2rem 1.2rem 1.1rem;
+      box-shadow:var(--shadow);
+    }
+    .card h3{margin:.2rem 0 .4rem;font-size:1.15rem}
+    .muted{color:var(--muted)}
+    .icon{
+      width:36px;height:36px;border-radius:10px;
+      display:inline-grid;place-items:center;margin-bottom:.5rem;
+      background:linear-gradient(135deg, rgba(34,197,94,.15), rgba(56,189,248,.15));
+      border:1px solid rgba(148,163,184,.2);
+    }
+    /* VPC */
+    .vpc{
+      display:grid;grid-template-columns:1.2fr 1fr;gap:1rem
+    }
+    .vpc .box{min-height:180px}
+    .vpc .tag{display:inline-flex;gap:.4rem;align-items:center;background:rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.35);color:var(--text); padding:.35rem .55rem;border-radius:999px;
+      font-size:.85rem;margin:.25rem .35rem .35rem 0}
+    .vpc .tag svg{opacity:.85}
+    .vpc .box h4{margin:.2rem 0 .55rem}
+    /* Forms */
+    label{display:block;font-weight:600;margin:.6rem 0 .35rem}
+    input[type="text"], input[type="number"], input[type="date"], input[type="file"], select, textarea{
+      width:100%;padding:.8rem .9rem;border-radius:12px;border:1px solid rgba(148,163,184,.25);
+      background:transparent;color:var(--text);outline:none
+    }
+    textarea{min-height:120px}
+    .hint{color:var(--muted);font-size:.85rem}
+    .inline{display:flex;gap:1rem;flex-wrap:wrap}
+    .inline > *{flex:1 1 200px}
+    .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+    .success{color:#22c55e}
+    .error{color:var(--danger)}
+    .table{width:100%;border-collapse:collapse;font-size:.95rem}
+    .table th,.table td{padding:.7rem;border-bottom:1px dashed rgba(148,163,184,.2);text-align:left}
+    /* Chart container */
+    .chart-card{position:relative}
+    .legend{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+    .badge{font-size:.8rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:.2rem .5rem;border-radius:999px}
+    /* FAQ */
+    details{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:1rem;background:var(--panel)}
+    details + details{margin-top:.6rem}
+    summary{cursor:pointer;font-weight:700}
+    /* Footer */
+    footer{padding:2.5rem 0;border-top:1px dashed rgba(148,163,184,.2);color:var(--muted)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}
+    .mono{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+      .vpc{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .grid.cols-2, .grid.cols-3{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:1fr 1fr}
+    }
+    /* Accessibility focus */
+    :focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+  </style>
+</head>
+<body data-theme="dark">
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <div class="brand" aria-label="AgrInnovate home">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <span>AgrInnovate</span>
+      </div>
+      <nav class="inline" style="justify-content:flex-end;align-items:center;gap:.5rem">
+        <a class="btn ghost" href="#features">Features</a>
+        <a class="btn ghost" href="#vpc">Value Canvas</a>
+        <a class="btn ghost" href="#soil">Soil Test</a>
+        <a class="btn ghost" href="#disease">Disease ID</a>
+        <a class="btn ghost" href="#market">Market Trends</a>
+        <a class="btn ghost" href="#experts">Expert Advice</a>
+        <button id="themeToggle" class="toggle" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <a class="btn" href="#cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero" id="home">
+      <div>
+        <div class="kicker">Smart Farming Platform</div>
+        <h1>Grow more with <span style="color:var(--brand)">real-time</span> insights & expert guidance.</h1>
+        <p class="lead">AgrInnovate is a secure, one-stop web app for <strong>soil testing</strong>, <strong>plant disease identification</strong>, <strong>live market trends</strong>, and <strong>personalized expert advice</strong>. 🔨🤖🔧</p>
+        <div class="cta">
+          <a href="#soil" class="btn primary">Request Soil Test</a>
+          <a href="#disease" class="btn ghost">Try Disease ID</a>
+        </div>
+        <div class="hero-stats" aria-label="platform highlights">
+          <div class="stat"><div class="num" id="stat-farmers">0</div><div class="muted">Farmers Helped</div></div>
+          <div class="stat"><div class="num" id="stat-time">~2 hrs</div><div class="muted">Faster Decisions</div></div>
+          <div class="stat"><div class="num" id="stat-security">AES-256</div><div class="muted">Data Security</div></div>
+        </div>
+      </div>
+      <div class="card" aria-label="USP summary">
+        <h3 style="margin-top:0">Why AgrInnovate?</h3>
+        <ul>
+          <li><strong>One-Stop Solution</strong> – soil tests, disease ID, experts, and market trends in one place.</li>
+          <li><strong>Real-Time Insights</strong> – act quickly with live dashboards.</li>
+          <li><strong>Secure & User-Friendly</strong> – privacy-first with simple UX.</li>
+        </ul>
+        <div class="legend">
+          <span class="badge">Comprehensive Integration</span>
+          <span class="badge">Market Intelligence</span>
+          <span class="badge">Expert Network</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="container" id="features">
+      <div class="section-title">
+        <h2>Platform Features</h2>
+        <p class="subtitle">Everything you need to farm smarter, not harder. ✔️</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Leaf icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21s3-9 13-9c0 8-6 10-6 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Soil Testing</h3>
+          <p class="muted">Request tests, track status, and receive analytics-ready reports.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Virus icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Disease ID</h3>
+          <p class="muted">Upload plant images for instant, on-device preliminary diagnosis.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Graph icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="currentColor" stroke-width="2"/><path d="M7 17l4-6 4 3 5-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </div>
+          <h3>Market Trends</h3>
+          <p class="muted">Real-time commodity prices & trend alerts to maximize profitability.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Message icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Expert Advice</h3>
+          <p class="muted">Connect with agronomists for tailored, actionable guidance.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Book icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2"/><path d="M4 4h16v16H6.5A2.5 2.5 0 0 0 4 22V4z" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Best Practices</h3>
+          <p class="muted">Pre- and post-harvest tips, updated with seasonal insights.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <!-- Shield icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.5 9-8 9s-8-4-8-9V7l8-4z" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Privacy & Security</h3>
+          <p class="muted">Privacy-first architecture, encryption at rest & in transit.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Value Proposition Canvas -->
+    <section class="container" id="vpc">
+      <div class="section-title">
+        <h2>Value Proposition Canvas</h2>
+        <p class="subtitle">Clear fit between farmer needs and AgrInnovate’s value.</p>
+      </div>
+      <div class="vpc">
+        <div class="card box">
+          <h4>Customer Profile – Farmers</h4>
+          <div>
+            <span class="tag" title="Job"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 21l2-7L2 10h7l3-7z" stroke="currentColor"/></svg> Jobs: soil test, diagnose disease, check prices</span>
+            <span class="tag">Pains: fragmented tools, slow advice</span>
+            <span class="tag">Gains: one-stop, real-time, higher profit</span>
+          </div>
+        </div>
+        <div class="card box">
+          <h4>Value Map – AgrInnovate</h4>
+          <div>
+            <span class="tag">Services: tests, disease ID, market trends, experts</span>
+            <span class="tag">Pain Relievers: integration, speed, accuracy</span>
+            <span class="tag">Gain Creators: insights, guidance, best practices</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soil Testing -->
+    <section class="container" id="soil">
+      <div class="section-title">
+        <h2>Request Soil Test</h2>
+        <p class="subtitle">Book a sample pickup and get a report with nutrient levels & recommendations.</p>
+      </div>
+      <div class="grid cols-2">
+        <form class="card" id="soilForm" novalidate>
+          <h3 style="margin-top:0">New Request</h3>
+          <div class="inline">
+            <div>
+              <label for="farmerName">Farmer Name</label>
+              <input id="farmerName" name="farmerName" type="text" placeholder="e.g., S. Kumar" required maxlength="80" autocomplete="name">
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="text" placeholder="+91…" inputmode="tel" required maxlength="18">
+              <div class="hint">We’ll use this to confirm pickup.</div>
+            </div>
+          </div>
+          <div class="inline">
+            <div>
+              <label for="location">Farm Location</label>
+              <input id="location" name="location" type="text" placeholder="Village, District, State" required maxlength="120">
+            </div>
+            <div>
+              <label for="crop">Primary Crop</label>
+              <input id="crop" name="crop" type="text" placeholder="Wheat / Rice / Cotton…" required maxlength="60">
+            </div>
+          </div>
+          <div class="inline">
+            <div>
+              <label for="area">Area (acres)</label>
+              <input id="area" name="area" type="number" step="0.01" min="0.01" max="10000" placeholder="e.g., 3.5" required>
+            </div>
+            <div>
+              <label for="date">Preferred Pickup Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Submit Request</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+          <p id="soilMsg" class="hint" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card">
+          <h3 style="margin-top:0">Your Requests</h3>
+          <table class="table" id="soilTable" aria-describedby="soilDesc">
+            <thead><tr><th>Name</th><th>Crop</th><th>Area</th><th>Pickup</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="soilDesc" class="hint">Stored locally in your browser for demo purposes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disease Identification -->
+    <section class="container" id="disease">
+      <div class="section-title">
+        <h2>Disease Identification</h2>
+        <p class="subtitle">Upload a clear photo of the leaf/fruit. We’ll run a quick on-device heuristic and offer preliminary advice. ❗</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0">Upload Image</h3>
+          <input type="file" id="imageInput" accept="image/*" aria-label="Upload plant image">
+          <div class="hint">Supported: JPEG/PNG ≤ 5 MB.</div>
+          <canvas id="previewCanvas" width="640" height="420" style="margin-top:.8rem;max-width:100%;border-radius:12px;border:1px solid rgba(148,163,184,.2)"></canvas>
+          <div class="actions">
+            <button class="btn primary" id="analyzeBtn" type="button">Analyze</button>
+            <button class="btn ghost" id="clearImg" type="button">Clear</button>
+          </div>
+          <p id="diseaseMsg" class="hint" role="status" aria-live="polite"></p>
+        </div>
+        <div class="card" id="diagnosisCard" aria-live="polite">
+          <h3 style="margin-top:0">Preliminary Diagnosis</h3>
+          <p class="muted" id="diagnosisText">No image analyzed yet.</p>
+          <ul id="treatmentList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Trends -->
+    <section class="container" id="market">
+      <div class="section-title">
+        <h2>Market Trends (Live Demo)</h2>
+        <p class="subtitle">Simulated real-time prices for popular commodities (₹/quintal). Auto-updates each second.</p>
+      </div>
+      <div class="card chart-card">
+        <canvas id="marketChart" height="120" aria-label="Commodity price chart" role="img"></canvas>
+        <div class="legend">
+          <span class="badge">Wheat</span>
+          <span class="badge">Rice</span>
+          <span class="badge">Cotton</span>
+          <span class="badge">Maize</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expert Advice -->
+    <section class="container" id="experts">
+      <div class="section-title">
+        <h2>Expert Advice</h2>
+        <p class="subtitle">Browse FAQs or send a question to our agronomists. We’ll reply by SMS/Email.</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0">Ask an Expert</h3>
+          <form id="expertForm" novalidate>
+            <div class="inline">
+              <div>
+                <label for="expName">Your Name</label>
+                <input id="expName" name="expName" type="text" required maxlength="80">
+              </div>
+              <div>
+                <label for="expContact">Contact (Phone/Email)</label>
+                <input id="expContact" name="expContact" type="text" required maxlength="120">
+              </div>
+            </div>
+            <label for="expCrop">Crop</label>
+            <input id="expCrop" name="expCrop" type="text" required maxlength="80">
+            <label for="expQuestion">Question / Issue</label>
+            <textarea id="expQuestion" name="expQuestion" required maxlength="1000" placeholder="Describe the problem, symptoms, weather, fertilizers used…"></textarea>
+            <div class="actions">
+              <button class="btn primary" type="submit">Send</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+            <p id="expertMsg" class="hint" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">FAQs</h3>
+          <details>
+            <summary>How long does a soil test take?</summary>
+            <p class="muted">Typically 48–72 hours from pickup. Results appear in your dashboard with recommendations.</p>
+          </details>
+          <details>
+            <summary>What image quality is best for disease ID?</summary>
+            <p class="muted">Natural light, fill the frame with the plant part, keep background simple, avoid blur.</p>
+          </details>
+          <details>
+            <summary>Is my data secure?</summary>
+            <p class="muted">We use HTTPS in transit and AES-256 at rest; only you and assigned experts can access your data.</p>
+          </details>
+          <details>
+            <summary>Can I export my data?</summary>
+            <p class="muted">Yes—download CSV from the soil test section (demo: use your browser’s DevTools → localStorage).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Practices -->
+    <section class="container" id="best">
+      <div class="section-title">
+        <h2>Best Practices</h2>
+        <p class="subtitle">Seasonal, evidence-based tips for pre- and post-harvest.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>Pre-Sowing</h3>
+          <ul>
+            <li>Test soil pH & organic matter.</li>
+            <li>Choose seed varieties suited to climate.</li>
+            <li>Prepare raised beds for better drainage.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Crop Care</h3>
+          <ul>
+            <li>Use IPM: monitor pests, prefer bio-controls.</li>
+            <li>Schedule irrigation by soil moisture, not calendar.</li>
+            <li>Rotate crops to limit disease buildup.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Post-Harvest</h3>
+          <ul>
+            <li>Harvest at maturity index (brix / firmness).</li>
+            <li>Cool quickly; maintain cold chain.</li>
+            <li>Grade & package to market specs.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container" id="cta">
+      <div class="card">
+        <div class="inline" style="align-items:center">
+          <div style="flex:2">
+            <h3 style="margin-top:0">Ready to modernize your farm operations?</h3>
+            <p class="muted">Join AgrInnovate for integrated tools, real-time insights, and expert guidance.</p>
+          </div>
+          <div class="actions" style="flex:1;justify-content:flex-end">
+            <a href="#soil" class="btn primary">Start Now</a>
+            <a href="#features" class="btn ghost">Explore Features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.4rem">
+          <div class="brand-badge" aria-hidden="true"></div><span>AgrInnovate</span>
+        </div>
+        <div class="muted">© <span id="year"></span> AgrInnovate. All rights reserved.</div>
+      </div>
+      <div>
+        <div class="muted">Status: <span class="mono" id="statusText">All systems operational</span></div>
+        <div class="muted">Theme: <span class="mono" id="themeLabel">Dark</span></div>
+      </div>
+      <div>
+        <div class="muted">Contact: <a href="mailto:hello@agrinnovate.example">hello@agrinnovate.example</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External: Chart.js for the market chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-n7xF0gP2j2aU7v7X3nQ40yH8n3z3pQ2A8iQz7cQqL8o8l7Qp2d3C1b3g1z6w4b2v" crossorigin="anonymous"></script>
+
+  <div class="feature">
+  <h2>Soil Testing</h2>
+  <button onclick="getSoilResults()">Get Soil Results</button>
+  <p id="soil-output"></p>
+</div>
+
+<script>
+async function getSoilResults() {
+  try {
+    const res = await fetch("http://localhost:5000/api/soil");
+    const data = await res.json();
+    document.getElementById("soil-output").innerText =
+      `pH: ${data.ph}, Nitrogen: ${data.nitrogen}, Potassium: ${data.potassium}`;
+  } catch (err) {
+    console.error("Error fetching soil data:", err);
+  }
+}
+</script>
+<div class="feature">
+  <h2>Disease Identification</h2>
+  <form id="disease-form" enctype="multipart/form-data">
+    <input type="file" name="plantImage" required />
+    <button type="submit">Upload</button>
+  </form>
+  <p id="disease-output"></p>
+</div>
+
+<script>
+document.getElementById("disease-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+
+  try {
+    const res = await fetch("http://localhost:5000/api/disease", {
+      method: "POST",
+      body: formData
+    });
+    const data = await res.json();
+    document.getElementById("disease-output").innerText = data.message;
+  } catch (err) {
+    console.error("Error uploading:", err);
+  }
+});
+</script>
+
+  <script>
+
+
+    
+
+    // ===== Utilities =====
+    const $ = (s,ctx=document)=>ctx.querySelector(s);
+    const $$ = (s,ctx=document)=>Array.from(ctx.querySelectorAll(s));
+    const safeText = (str='') => String(str).replace(/[<>&"'`]/g, s => ({
+      '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;','`':'&#96;'
+    }[s]));
+    const store = {
+      get:(k, fallback=[]) => {
+        try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+      },
+      set:(k, v) => localStorage.setItem(k, JSON.stringify(v)),
+    };
+
+    // ===== Theme Toggle =====
+    const themeBtn = $('#themeToggle');
+    const themeLabel = $('#themeLabel');
+    const preferred = localStorage.getItem('theme') || 'dark';
+    document.body.dataset.theme = preferred;
+    themeLabel.textContent = preferred[0].toUpperCase() + preferred.slice(1);
+    themeBtn.setAttribute('aria-pressed', preferred === 'light' ? 'true' : 'false');
+    themeBtn.textContent = preferred === 'light' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const cur = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+      document.body.dataset.theme = cur;
+      themeLabel.textContent = cur[0].toUpperCase() + cur.slice(1);
+      themeBtn.setAttribute('aria-pressed', cur === 'light' ? 'true' : 'false');
+      localStorage.setItem('theme', cur);
+      themeBtn.textContent = cur === 'light' ? '☀️' : '🌙';
+    });
+
+    // ===== Hero counters (fun demo) =====
+    let helped = Number(localStorage.getItem('helped') || 1248);
+    const helpedEl = $('#stat-farmers');
+    const tick = () => { helped += Math.random() < .35 ? 1 : 0; helpedEl.textContent = helped.toLocaleString(); localStorage.setItem('helped', helped); };
+    helpedEl.textContent = helped.toLocaleString(); setInterval(tick, 3000);
+
+    // ===== Soil Test: form & table =====
+    const soilForm = $('#soilForm');
+    const soilMsg = $('#soilMsg');
+    const soilTableBody = $('#soilTable tbody');
+
+    const soilData = store.get('soilRequests');
+    const renderSoilTable = () => {
+      soilTableBody.innerHTML = soilData.map(r => `
+        <tr>
+          <td>${safeText(r.name)}</td>
+          <td>${safeText(r.crop)}</td>
+          <td>${Number(r.area).toFixed(2)}</td>
+          <td>${safeText(r.date)}</td>
+          <td><span class="badge" style="border-color:rgba(34,197,94,.4)">${safeText(r.status)}</span></td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="muted">No requests yet.</td></tr>`;
+    };
+    renderSoilTable();
+
+    const phoneRegex = /^[+]?[\d\s\-()]{7,18}$/;
+    soilForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(soilForm);
+      const name = (fd.get('farmerName')||'').trim();
+      const phone = (fd.get('phone')||'').trim();
+      const location = (fd.get('location')||'').trim();
+      const crop = (fd.get('crop')||'').trim();
+      const area = Number(fd.get('area'));
+      const date = fd.get('date');
+
+      if(!name || !phone || !location || !crop || !area || !date){
+        soilMsg.textContent = 'Please fill in all fields.'; soilMsg.className='error'; return;
+      }
+      if(!phoneRegex.test(phone)){
+        soilMsg.textContent = 'Enter a valid phone number.'; soilMsg.className='error'; return;
+      }
+      if(area <= 0){
+        soilMsg.textContent = 'Area must be greater than 0.'; soilMsg.className='error'; return;
+      }
+      const payload = {
+        name, phone, location, crop, area, date,
+        status: Math.random() < .5 ? 'Scheduled' : 'Pending'
+      };
+      soilData.push(payload);
+      store.set('soilRequests', soilData);
+      renderSoilTable();
+      soilForm.reset();
+      soilMsg.textContent = 'Soil test request submitted successfully!'; soilMsg.className='success';
+      setTimeout(()=> soilMsg.textContent='', 4000);
+    });
+
+    // ===== Disease ID: image preview & mock analysis =====
+    const imageInput = $('#imageInput');
+    const canvas = $('#previewCanvas');
+    const ctx = canvas.getContext('2d');
+    const analyzeBtn = $('#analyzeBtn');
+    const clearBtn = $('#clearImg');
+    const diseaseMsg = $('#diseaseMsg');
+    const diagnosisText = $('#diagnosisText');
+    const treatmentList = $('#treatmentList');
+
+    let imgBitmap = null;
+
+    function drawPreview(img){
+      const cw = canvas.width, ch = canvas.height;
+      ctx.clearRect(0,0,cw,ch);
+      const ratio = Math.min(cw / img.width, ch / img.height);
+      const nw = img.width * ratio, nh = img.height * ratio;
+      const ox = (cw - nw)/2, oy = (ch - nh)/2;
+      ctx.drawImage(img, ox, oy, nw, nh);
+      // subtle overlay
+      ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.fillRect(0,0,cw,ch);
+    }
+
+    imageInput.addEventListener('change', async (e)=>{
+      diagnosisText.textContent = 'No analysis yet.';
+      treatmentList.innerHTML='';
+      diseaseMsg.textContent='';
+      const file = e.target.files[0];
+      if(!file){ return; }
+      if(!/image\/(jpeg|png|webp)/i.test(file.type)){ diseaseMsg.textContent='Unsupported file type.'; diseaseMsg.className='error'; return; }
+      if(file.size > 5 * 1024 * 1024){ diseaseMsg.textContent='File too large. Max 5 MB.'; diseaseMsg.className='error'; return; }
+      const arr = await file.arrayBuffer();
+      const blob = new Blob([arr], {type:file.type});
+      imgBitmap = await createImageBitmap(blob);
+      drawPreview(imgBitmap);
+      diseaseMsg.textContent = 'Image loaded. Click Analyze to proceed.'; diseaseMsg.className='hint';
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      imageInput.value=''; imgBitmap=null;
+      diagnosisText.textContent = 'No image analyzed yet.';
+      treatmentList.innerHTML='';
+      diseaseMsg.textContent='';
+    });
+
+    function heuristicAnalyze() {
+      // Simple color-based heuristic (for demo only, not medical/agronomic advice!)
+      const {width: cw, height: ch} = canvas;
+      if(!imgBitmap){ throw new Error('No image'); }
+      const sampleW = 80, sampleH = 80;
+      const x = Math.max(0, Math.floor((cw - sampleW)/2));
+      const y = Math.max(0, Math.floor((ch - sampleH)/2));
+      const imgData = ctx.getImageData(x, y, sampleW, sampleH).data;
+
+      let total=0, green=0, yellow=0, brown=0, white=0;
+      for(let i=0;i<imgData.length;i+=4){
+        const r=imgData[i], g=imgData[i+1], b=imgData[i+2], a=imgData[i+3];
+        if(a<200) continue;
+        total++;
+        const h = rgbToHue(r,g,b);
+        const v = Math.max(r,g,b);
+        if(g>r && g>b) green++;
+        if(h>35 && h<65 && v>120) yellow++;
+        if(r>100 && g<80 && b<60) brown++;
+        if(r>200 && g>200 && b>200) white++;
+      }
+      const yp = yellow/total, bp = brown/total, wp=white/total;
+      // Very rough mapping
+      if(yp>.18 && bp<.08) return {label:'Possible Nitrogen Deficiency', score: Math.min(95, Math.round(70+yp*100)), tips:[
+        'Apply balanced NPK fertilizer (e.g., 10-26-26 based on soil test).',
+        'Use urea split application; avoid over-watering.'
+      ], boxes:[{x:x+10,y:y+10,w:60,h:60,color:'yellow'}]};
+      if(bp>.12) return {label:'Possible Leaf Spot / Blight', score: Math.min(95, Math.round(60+bp*120)), tips:[
+        'Remove infected leaves; avoid overhead irrigation.',
+        'Consider copper-based fungicide as per label.'
+      ], boxes:[{x:x+15,y:y+15,w:50,h:50,color:'#b45309'}]};
+      if(wp>.12) return {label:'Possible Powdery Mildew', score: Math.min(95, Math.round(55+wp*120)), tips:[
+        'Improve air circulation; avoid dense planting.',
+        'Use sulfur spray or recommended fungicide.'
+      ], boxes:[{x:x+20,y:y+20,w:45,h:45,color:'#a3a3a3'}]};
+      return {label:'Healthy / Inconclusive', score: 60, tips:[
+        'Monitor regularly; ensure adequate nutrients.',
+        'If symptoms persist, consult an expert.'
+      ], boxes:[]};
+    }
+
+    function rgbToHue(r,g,b){
+      r/=255;g/=255;b/=255;
+      const max=Math.max(r,g,b), min=Math.min(r,g,b); let h=0;
+      if(max===min) h=0;
+      else if(max===r) h=60*((g-b)/(max-min) % 6);
+      else if(max===g) h=60*((b-r)/(max-min) + 2);
+      else h=60*((r-g)/(max-min) + 4);
+      if(h<0) h+=360; return h;
+    }
+
+    function drawBoxes(boxes){
+      boxes.forEach(b=>{
+        ctx.strokeStyle=b.color; ctx.lineWidth=2; ctx.strokeRect(b.x,b.y,b.w,b.h);
+      });
+    }
+
+    analyzeBtn.addEventListener('click', ()=>{
+      try{
+        if(!imgBitmap) { diseaseMsg.textContent='Please upload an image first.'; diseaseMsg.className='error'; return; }
+        const res = heuristicAnalyze();
+        diagnosisText.innerHTML = `<strong>${safeText(res.label)}</strong> (confidence ~${res.score}%)`;
+        treatmentList.innerHTML = res.tips.map(t=>`<li>${safeText(t)}</li>`).join('');
+        drawPreview(imgBitmap);
+        drawBoxes(res.boxes);
+        diseaseMsg.textContent = 'Preliminary result. For a definitive diagnosis, request expert advice.'; diseaseMsg.className='hint';
+      }catch(err){
+        diseaseMsg.textContent = 'Could not analyze image.'; diseaseMsg.className='error';
+      }
+    });
+
+    // ===== Market Trends: Chart.js simulated live feed =====
+    const ctxChart = $('#marketChart').getContext('2d');
+    const labels = Array.from({length:30}, (_,i)=> new Date(Date.now() - (29-i)*1000).toLocaleTimeString());
+    const makeSeries = (seed, vol=2) => {
+      let v = seed; return labels.map(()=> (v += (Math.random()*vol - vol/2), Math.max(100, Math.round(v))));
+    };
+    const series = {
+      wheat: makeSeries(2250, 6),
+      rice: makeSeries(2600, 5),
+      cotton: makeSeries(6300, 15),
+      maize: makeSeries(1900, 5)
+    };
+    const chart = new Chart(ctxChart, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {label:'Wheat', data:series.wheat, borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.15)', tension:.35},
+          {label:'Rice', data:series.rice, borderColor:'#38bdf8', backgroundColor:'rgba(56,189,248,.15)', tension:.35},
+          {label:'Cotton', data:series.cotton, borderColor:'#eab308', backgroundColor:'rgba(234,179,8,.15)', tension:.35},
+          {label:'Maize', data:series.maize, borderColor:'#f43f5e', backgroundColor:'rgba(244,63,94,.12)', tension:.35}
+        ]
+      },
+      options: {
+        responsive:true,
+        maintainAspectRatio:false,
+        scales:{
+          x:{ grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, color:getComputedStyle(document.body).getPropertyValue('--muted')}},
+          y:{ grid:{color:'rgba(148,163,184,.12)'}, ticks:{ color:getComputedStyle(document.body).getPropertyValue('--muted')}}
+        },
+        plugins:{
+          legend:{labels:{color:getComputedStyle(document.body).getPropertyValue('--muted')}},
+          tooltip:{mode:'index', intersect:false}
+        }
+      }
+    });
+
+    setInterval(()=>{
+      const now = new Date().toLocaleTimeString();
+      chart.data.labels.push(now);
+      chart.data.labels.shift();
+      chart.data.datasets.forEach(ds=>{
+        const last = ds.data.at(-1);
+        const jitter = (Math.random()-.5) * (ds.label==='Cotton'?14:6);
+        ds.data.push(Math.max(100, Math.round((last ?? 2000) + jitter)));
+        ds.data.shift();
+      });
+      chart.update('none');
+    }, 1000);
+
+    // ===== Expert Advice form =====
+    const expertForm = $('#expertForm');
+    const expertMsg = $('#expertMsg');
+    expertForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(expertForm);
+      const name = (fd.get('expName')||'').trim();
+      const contact = (fd.get('expContact')||'').trim();
+      const crop = (fd.get('expCrop')||'').trim();
+      const q = (fd.get('expQuestion')||'').trim();
+      if([name,contact,crop,q].some(v=>!v)){
+        expertMsg.textContent='Please complete all fields.'; expertMsg.className='error'; return;
+      }
+      // Simulate enqueue
+      const tickets = store.get('expertTickets');
+      tickets.push({id:'#T'+(Math.random()*1e6|0), name, contact, crop, q, ts: new Date().toISOString()});
+      store.set('expertTickets', tickets);
+      expertMsg.textContent='Question sent! An expert will reach out shortly.'; expertMsg.className='success';
+      expertForm.reset();
+      setTimeout(()=> expertMsg.textContent='', 4000);
+    });
+
+    // ===== Footer META =====
+    $('#year').textContent = new Date().getFullYear();
+
+    // ===== Accessibility niceties =====
+    // Focus ring on keyboard users only
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){ document.body.classList.add('user-tabbing'); window.removeEventListener('keydown', handleFirstTab); }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+    // ===== Set min date to today for pickup =====
+    (function(){
+      const today = new Date(); today.setHours(0,0,0,0);
+      const iso = today.toISOString().slice(0,10);
+      $('#date').setAttribute('min', iso);
+    })();
+  </script>
+</body>
+</html>
